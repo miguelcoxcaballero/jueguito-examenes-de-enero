@@ -20,8 +20,8 @@ const FINAL = { name: 'Final', uniforms: { tDiffuse: { value: null }, t: { value
   c*=tinte;c*=1.-vineta*smoothstep(.12,.75,r*1.6);c+=(h(u*vec2(1920.,1080.)+fract(t)*91.)-.5)*grano;c*=1.-fundido;gl_FragColor=vec4(c,1.);}` };
 export function creaMotor({ lienzo, exposicion = 1, bloom = { fuerza: 0.35, radio: 0.6, umbral: 0.9 }, ao = null, sombras = true, fov = 60, cerca = 0.05, lejos = 400, final = {}, tono = THREE.AgXToneMapping } = {}) {
   const url = new URLSearchParams(location.search), nivel = url.get('calidad') || ajuste('calidad') || 'alta', Q = NIVELES[nivel] || NIVELES.alta;
-  const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance', stencil: false });
-  renderer.toneMapping = tono; renderer.toneMappingExposure = exposicion; renderer.shadowMap.enabled = sombras; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.info.autoReset = false;
+  const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: url.has('prueba') });
+  renderer.toneMapping = tono; renderer.toneMappingExposure = exposicion; renderer.shadowMap.enabled = sombras; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = false;
   const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(fov, 1, cerca, lejos);
   const destino = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: Q.msaa }), comp = new EffectComposer(renderer, destino);
   const pRender = new RenderPass(escena, camara); comp.addPass(pRender);
@@ -42,7 +42,8 @@ export function creaMotor({ lienzo, exposicion = 1, bloom = { fuerza: 0.35, radi
     anima(s, f, curva = x => x * x * (3 - 2 * x)) { return new Promise(ok => { let a = 0; const q = M.cada(dt => { a = Math.min(1, a + dt / Math.max(s, 1e-3)); f(curva(a), a); if (a >= 1) { q(); ok(); } }); }); },
     espera(s) { return M.anima(s, () => {}); },
     paso(dt) { reloj.t += dt; pFinal.uniforms.t.value = reloj.t % 10; for (const f of [...tareas]) f(dt, reloj.t); renderer.info.reset(); comp.render(dt); },
-    arranca() { if (vivo) return; vivo = true; previo = performance.now(); renderer.setAnimationLoop(a => { const d = a - previo; previo = a; if (!url.has('fijo')) adapta(d); M.paso(Math.min(0.05, Math.max(0, d / 1000))); }); },
+    // ?prueba: la lógica corre rápido sin pintar y pinta() dibuja un fotograma. Para pruebas automáticas sin gráfica.
+    arranca() { if (vivo) return; vivo = true; if (url.has('prueba')) { globalThis.pinta = () => M.paso(0.001); setInterval(() => { for (let k = 0; k < 2; k++) { reloj.t += 0.04; for (const f of [...tareas]) f(0.04, reloj.t); } }, 16); return; } previo = performance.now(); renderer.setAnimationLoop(a => { const d = a - previo; previo = a; if (!url.has('fijo')) adapta(d); M.paso(Math.min(0.05, Math.max(0, d / 1000))); }); },
     para() { vivo = false; renderer.setAnimationLoop(null); },
     fps: () => 1000 / media, escala: () => escala,
     gltf: r => una(r, () => gl.loadAsync(RAIZ + r)),

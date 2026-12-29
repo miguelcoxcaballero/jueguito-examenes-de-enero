@@ -36,3 +36,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{di
 .javiso{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:90;background:var(--panel);border:1px solid var(--linea);padding:11px 18px;border-radius:var(--radio);box-shadow:0 10px 40px #0008;max-width:min(560px,92vw);animation:jxe .2s}
 @media(max-width:760px){.jq{grid-template-columns:1fr;overflow:auto}.jq nav{max-height:34vh;border-right:0;border-bottom:1px solid var(--linea)}.jq article{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* documentos históricos */
+.mvis.jx{display:grid;grid-template-columns:1fr minmax(300px,390px);place-items:stretch;background:#2b2d30;backdrop-filter:none;gap:0}
+.mmesa{display:grid;place-items:center;padding:28px;min-width:0;min-height:0;overflow:hidden}.mhoja{position:relative;cursor:none;touch-action:none}.mhoja img{display:block;max-width:calc(100vw - 460px);max-height:calc(100vh - 56px);user-select:none}
+.mlupa{position:absolute;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background-repeat:no-repeat;pointer-events:none;border:3px solid #17191b;box-shadow:0 4px 18px #0007}.mlupa.tib{border-color:#c22b1c}
+.mm{position:absolute;transform:translate(-50%,-50%);border:2px solid #c22b1c;border-radius:50%;pointer-events:none}
+.mvis aside{overflow:auto;padding:26px 26px 80px;background:#fff;color:#17191b;font:16px/1.5 Archivo,sans-serif}.mvis aside h2{font-size:23px;line-height:1.2;font-weight:650;margin:0 0 4px;text-wrap:balance}.mq,.mc{color:#565c60}.mq{margin:0 0 14px}.md{margin:14px 0;padding-top:12px;border-top:1px solid #0002}.md p{margin:4px 0 0}.mvis blockquote{margin:16px 0;padding:0 0 0 14px;border-left:3px solid #0003}.mvis blockquote p{margin:0}.mc,.mvis blockquote small{font-size:14px}.mc{display:block;margin-top:22px}.mvis a{color:#17191b}
+.mx{position:absolute;right:26px;bottom:20px;background:#b3271a;border:0;border-radius:3px;color:#fff;font:600 16px Archivo,sans-serif;padding:11px 18px}
+@media(max-width:900px){.mvis.jx{grid-template-columns:1fr;grid-template-rows:52vh 1fr}.mhoja img{max-width:92vw;max-height:46vh}.mlupa{width:170px;height:170px;margin:-85px 0 0 -85px}}

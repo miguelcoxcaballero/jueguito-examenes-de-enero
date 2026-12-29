@@ -17,6 +17,7 @@ export function une(a, b) {
   for (const [k, v] of Object.entries(b.items || {})) if (!r.items[k] || (v.t || 0) > (r.items[k].t || 0)) r.items[k] = v;
   for (const [k, v] of Object.entries(b.juegos || {})) if (!r.juegos[k] || (v.t || 0) > (r.juegos[k].t || 0)) r.juegos[k] = v;
   for (const [k, v] of Object.entries(b.dias || {})) r.dias[k] = Math.max(r.dias[k] || 0, v);
+  if (a.papeles || b.papeles) { r.papeles = { ...a.papeles }; for (const [k, v] of Object.entries(b.papeles || {})) r.papeles[k] = r.papeles[k] ? { t: Math.min(v.t, r.papeles[k].t), d: [...new Set([...r.papeles[k].d, ...v.d])] } : v; }
   if ((b.ajustes?.t || 0) > (a.ajustes?.t || 0)) r.ajustes = b.ajustes; return r;
 }
 function escribeLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { console.warn('Sin espacio local', e); } }

@@ -268,13 +268,9 @@ def armario():
     k.caja('cuchilla','negro',(.36,-.27,1.42),(.2,.03,.04),.008); k.cil('cuchilla','rojo',(.36,-.28,1.42),(.36,-.4,1.42),.022,n=16)
     for x in (-.4,0,.4): k.tubo('fijo','goma',[(x,.08,1.9),(x,.08,3.1),(x,.2,3.2)],.03,n=10)
     k.exporta('armario')
-def cajonera():
-    k = nuevo(c0=(0,-.24,.78), c1=(0,-.24,.5), c2=(0,-.24,.22)); k.caja('fijo','chapa',(0,.0,.48),(1.3,.5,.92),.02); k.caja('fijo','acero',(0,-.01,.95),(1.36,.56,.04),.012)
-    for i,z in enumerate((.78,.5,.22)): g=f'c{i}'; k.caja(g,'verde',(0,-.255,z),(1.2,.03,.25),.012); k.caja(g,'chapa',(0,.0,z-.1),(1.14,.46,.02),0); k.tubo(g,'laton',[(-.1,-.27,z),(-.1,-.31,z),(.1,-.31,z),(.1,-.27,z)],.009,n=8,codo=.02)
-    k.exporta('cajonera')
 def cuatrovias():
     k = nuevo(palanca=(0,-.12,0)); k.torno('fijo','laton',[(-.2,.05),(-.2,.075),(-.12,.085),(.12,.085),(.2,.075),(.2,.05)],n=32); k.cil('fijo','laton',(0,.0,0),(0,-.12,0),.05); k.torno('palanca','acero',[(0,0),(0,.05),(-.03,.05),(-.03,0)],o=(0,-.12,0),eje='y',n=24); k.cil('palanca','acero',(0,-.135,0),(-.2,-.135,.2),.014); k.cil('palanca','amarillo',(-.17,-.135,.17),(-.25,-.135,.25),.024,n=16,bis=.01)
     for p in ((-.12,.12),(.12,.12),(0,-.12)): k.cil('fijo','cobre',(p[0],0,0),(p[0],0,p[1]*1.8),.03)
     k.exporta('cuatrovias')
-T = {f.__name__: f for f in (sala, sala_verde, hub, puerta, caja, mirilla, armario, cajonera, cuatrovias, m_humedo, m_fases, exterior)}
+T = {f.__name__: f for f in (sala, sala_verde, hub, puerta, caja, mirilla, armario, cuatrovias, m_humedo, m_fases, exterior)}
 for n in (sys.argv[1:] or T): T[n]()

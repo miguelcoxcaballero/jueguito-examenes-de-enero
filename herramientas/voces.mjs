@@ -1,0 +1,7 @@
+// Lista todas las frases que tienen voz y escribe el guion para herramientas/genera_voz.py. Uso: node herramientas/voces.mjs salida.txt
+import { readFileSync, writeFileSync } from 'node:fs'; import * as Q from '../juegos/estacion/guion.js'; import { huella, dicho } from '../juegos/estacion/dicho.js'; import { TEXTOS } from '../juegos/banco/textos.js'; import { APARATOS } from '../juegos/banco/rondas.js';
+const s = new Set([...Object.values(Q.FRASES), ...Q.CAPITULOS.flatMap(c => c.llega), ...Object.values(Q.EJEMPLOS).flat(), ...Object.values(Q.PARTES).flat().map(x => x[1])]);
+for (const A of APARATOS) for (const R of A.rondas) { const t = TEXTOS[`${A.id}/${R.id}`]; for (const k of ['rareza', 'entra', 'corto', 'largo', 'tras']) if (t[k]) s.add(t[k]); for (const p of t.pistas || []) s.add(p); }
+const raro = [...s].filter(t => /[$\\{}=\/·²₂()+]/.test(dicho(t))), l = [...s].filter(t => !raro.includes(t)); const conceptos = Object.fromEntries(readFileSync(new URL('guion_voz.txt', import.meta.url), 'utf8').trim().split('\n').map(x => x.split('|')));
+writeFileSync(process.argv[2], l.map(t => `${huella(t)}|${dicho(t)}`).join('\n')); writeFileSync(new URL('../arte/voz/indice.json', import.meta.url), JSON.stringify({ frases: l.map(huella), conceptos }));
+console.log(l.length, 'frases,', l.join(' ').split(' ').length, 'palabras. Sin voz por llevar fórmulas:', raro.length); raro.forEach(x => console.log('  ', x)); if (new Set(l.map(huella)).size !== l.length) console.log('HUELLAS REPETIDAS');

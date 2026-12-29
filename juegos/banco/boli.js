@@ -9,10 +9,10 @@ export const largo = m => m < 60 ? `${m} min` : `${n(Math.round(m / 30) / 2, 2)}
 
 /* ---- Qué toca hoy ---- */
 /** Cinco ejercicios de temas distintos, mezclados. Pesan más los temas que más caen, lo fallado y lo que ha salido en exámenes. */
-export function planea(X, mano = {}, cuantos = 5) {
-  const todo = [...X.porId.values()].filter(x => x.tipo === 'problema' || x.tipo === 'derivacion'), l = [], usa = {}, nota = x => E.urgencia(x.clave) + (P2(x) ? 2 : 0) + PESO[x.tema.id] - (usa[x.tema.id] || 0) * 3 - ((mano[x.tema.id] ?? 2) === 2 ? (x.item.nivel - 1) * 1.6 : 0) + Math.random() * 2;
+export function planea(X, mano = {}, cuantos = 5, vale = () => true) {
+  const todo = [...X.porId.values()].filter(x => (x.tipo === 'problema' || x.tipo === 'derivacion') && vale(x)), l = [], usa = {}, nota = x => E.urgencia(x.clave) + (P2(x) ? 2 : 0) + PESO[x.tema.id] - (usa[x.tema.id] || 0) * 3 - ((mano[x.tema.id] ?? 2) === 2 ? (x.item.nivel - 1) * 1.6 : 0) + Math.random() * 2;
   const mete = f => { const c = todo.filter(x => !l.includes(x) && f(x)).map(x => [nota(x), x]).sort((a, b) => b[0] - a[0])[0]?.[1]; if (c) { l.push(c); usa[c.tema.id] = (usa[c.tema.id] || 0) + 1; } };
-  mete(x => x.tema.id === 'fases' && x.tipo === 'problema'); mete(x => x.tema.id === 'gases' && x.tipo === 'derivacion'); while (l.length < cuantos) mete(x => x.tipo === 'problema' || l.filter(y => y.tipo === 'derivacion').length < 2);
+  mete(x => x.tema.id === 'fases' && x.tipo === 'problema'); mete(x => x.tema.id === 'gases' && x.tipo === 'derivacion'); for (let q = 0; l.length < cuantos && q < 20; q++) mete(x => x.tipo === 'problema' || l.filter(y => y.tipo === 'derivacion').length < 2);
   for (let k = 0; k < 40; k++) { const o = baraja(Math.random, l); if (o.every((x, i) => !i || x.tema !== o[i - 1].tema)) return o.map(x => x.clave); } return l.map(x => x.clave);
 }
 
@@ -34,12 +34,12 @@ export async function diagrama() {
 export function creaBoli(H) {
   const { ESC, X, pon, limpia, linea, pie, boton, entra, salva, guardado, tablas, nodos } = H, APA = {}; for (const A of APARATOS) APA[A.tema] ||= A;
   const mano = t => guardado().mano?.[t] ?? 2, ponMano = (t, v) => salva({ mano: { ...guardado().mano, [t]: Math.max(0, Math.min(2, v)) } });
-  const cabeza = (o, x, t0) => { const r = el('span', { class: 'reloj' }), pinta = () => { if (!r.isConnected && r.dataset.ya) return clearInterval(k); r.dataset.ya = 1; r.textContent = `${Math.floor((Date.now() - t0) / 6e4)} min de ${minutos(x)}`; }, k = setInterval(pinta, 5000); setTimeout(pinta); return el('div', { class: 'cab' }, el('span', {}, o.n ? `${o.i + 1} de ${o.n}` : x.tema.titulo), r); };
-  const utiles = (x, alMirar) => el('div', { class: 'uti' }, x.tema.id === 'fases' ? el('button', { onclick: () => diagrama() }, 'Diagrama p-h') : null, x.tema.id === 'fases' ? el('button', { onclick: () => panel('Tablas', tablas(), { clase: 'ancho' }) }, 'Tablas') : null, el('button', { onclick: () => libretaFormulas(X) }, 'Mis fórmulas'), el('button', { onclick: () => { alMirar(); cuaderno(X, { concepto: `${x.tema.id}/${[].concat(x.item.concepto)[0]}` }); } }, 'Teoría'));
+  const cabeza = (o, x, t0) => { const r = el('span', { class: 'reloj' }), pinta = () => { if (!r.isConnected && r.dataset.ya) return clearInterval(k); r.dataset.ya = 1; r.textContent = `${Math.floor((Date.now() - t0) / 6e4)} min de ${minutos(x)}`; }, k = setInterval(pinta, 5000); setTimeout(pinta); return el('div', { class: 'cab' }, el('span', {}, o.n ? `${o.i + 1} de ${o.n}` : ''), r); };
+  const utiles = (x, alMirar) => el('div', { class: 'uti' }, x.tema.id === 'fases' ? el('button', { onclick: () => diagrama() }, 'Diagrama p-h') : null, x.tema.id === 'fases' ? el('button', { onclick: () => panel('Tablas', tablas(), { clase: 'ancho' }) }, 'Tablas') : null, el('button', { onclick: () => libretaFormulas(X) }, 'Mis fórmulas'), H.explica ? el('button', { onclick: () => { alMirar(); H.explica(`${x.tema.id}/${[].concat(x.item.concepto)[0]}`); } }, 'Que me lo expliquen') : null, el('button', { onclick: () => { alMirar(); cuaderno(X, { concepto: `${x.tema.id}/${[].concat(x.item.concepto)[0]}` }); } }, 'Teoría'));
   const monta = async x => { const A = APA[x.tema.id] || APARATOS[0], R = A.rondas[0]; await ESC.muestra(A.id, R.gen(semilla(x.clave)), R); };
 
   /** o: { i, n } sitio en la tanda. Devuelve cuando se pide el siguiente. */
-  async function problema(x, o = {}, sem = Date.now(), ayuda = mano(x.tema.id)) {
+  async function problema(x, o = {}, sem = Date.now(), ayuda = o.ayuda ?? mano(x.tema.id)) {
     const t = entra('boli'), vivo = () => H.turno() === t, p = x.item, g = p.gen(semilla(sem)), P = g.pasos, fin = FINALES[x.clave] || [P.at(-1).id], t0 = Date.now(); let modo = ayuda, miro = false, dados = 0, fallos = 0, sigue; const acaba = new Promise(ok => sigue = ok);
     const dado = P.map((_, i) => ayuda === 2 && i < Math.min(P.length - 1, Math.round(P.length * 0.6))), bien = P.map(() => false), veces = P.map(() => 0), val = {}; let malos = {}; linea(null); monta(x);
     const cuerpo = el('div'), hoja = el('div', {}, cabeza(o, x, t0), el('div', { class: 'enu', html: `<p>${md(g.enunciado)}</p>` }), utiles(x, () => miro = true), cuerpo); pon('hoja', el('aside', { class: 'hoja boli', 'aria-label': 'Problema' }, hoja)); hoja.scrollTop = 0;
@@ -53,7 +53,7 @@ export function creaBoli(H) {
       termina(); };
     const termina = () => { S.acierto(); const limpio = !fallos && !miro, q = dados ? 0 : limpio && ayuda === 0 ? 1 : 0.5; E.registra(x.clave, q); const T = x.tema.id; if (limpio && ayuda) ponMano(T, ayuda - 1); else if (dados > 1 || (fallos > 3 && ayuda === 0)) ponMano(T, mano(T) + 1); const min = Math.max(1, Math.round((Date.now() - t0) / 6e4)); salva({ hechos: [...(guardado().hechos || []), { c: x.clave, q, a: ayuda, m: min, t: Date.now() }].slice(-400) });
       linea(q === 1 ? `Bien y sin ayuda, en ${min} min.` : dados ? 'Terminado, con pasos hechos por la solución. Te volverá a salir pronto con otros números.' : ayuda && limpio ? 'Bien. El siguiente de este tema tendrá menos ayuda.' : 'Terminado. Te volverá a salir con otros números.');
-      cuerpo.replaceChildren(el('h2', {}, `${p.titulo}`), el('p', { class: 'or' }, [p.receta, p.origen].filter(Boolean).join('. ')), p.reconoce ? el('p', { html: '<b>Cómo reconocerlo.</b> ' + md(p.reconoce) }) : null, el('ol', {}, P.map(s => el('li', { html: resuelto(s) }))), el('p', { html: md(g.cierre || '') })); cuerpo.scrollIntoView({ block: 'start' }); pie(boton(o.n && o.i + 1 >= o.n ? 'Terminar' : o.n ? 'Siguiente' : 'Volver', () => sigue(true), 'si'), boton('Repetir con otros números', () => problema(x, o, Date.now(), 0).then(sigue))); };
+      cuerpo.replaceChildren(el('h2', {}, `${p.titulo}`), el('p', { class: 'or', html: md([p.receta, p.origen].filter(Boolean).join('. ')) }), p.reconoce ? el('p', { html: '<b>Cómo reconocerlo.</b> ' + md(p.reconoce) }) : null, el('ol', {}, P.map(s => el('li', { html: resuelto(s) }))), el('p', { html: md(g.cierre || '') })); cuerpo.scrollIntoView({ block: 'start' }); pie(boton(o.n && o.i + 1 >= o.n ? 'Terminar' : o.n ? 'Siguiente' : o.unico ? 'Seguir' : 'Volver', () => sigue(true), 'si'), boton('Repetir con otros números', () => problema(x, o, Date.now(), 0).then(sigue))); };
     if (globalThis.J) Object.assign(J, { bol: { x, g, P, fin, val, dado, corrige: corrigeTodo, pinta, get modo() { return modo; } } }); pinta(); cuerpo.querySelector('input')?.focus({ preventScroll: true }); return acaba;
   }
 
@@ -61,7 +61,7 @@ export function creaBoli(H) {
     const t = entra('boli'), p = x.item, t0 = Date.now(); let pistas = 0, sigue; const acaba = new Promise(ok => sigue = ok); linea(null); monta(x);
     const ol = el('ol'), hoja = el('div', {}, cabeza(o, x, t0), el('div', { class: 'enu', html: `<p>${md(p.pide)}</p>` }), utiles(x, () => pistas++), ol); pon('hoja', el('aside', { class: 'hoja boli', 'aria-label': 'Demostración' }, hoja));
     const espera = () => pie(boton('Ya está, comparar', corre, 'si'), pistas < p.pasos.length ? boton('Pista', () => { ol.append(el('li', { class: 'pis', html: md(p.pasos[pistas]?.objetivo || '') })); pistas++; espera(); }) : null);
-    const corre = async () => { ol.replaceChildren(); linea('Compara tu hoja línea a línea. Vale igual si has llegado por otro camino correcto.'); const b = await compara(ol, p.pasos, verLinea, pie, boton); if (H.turno() !== t) return; const q = b === p.pasos.length ? (pistas ? 0.5 : 1) : b / p.pasos.length >= 0.7 ? 0.5 : 0; E.registra(x.clave, q); salva({ hechos: [...(guardado().hechos || []), { c: x.clave, q, a: pistas ? 1 : 0, m: Math.round((Date.now() - t0) / 6e4), t: Date.now() }].slice(-400) }); linea(b === p.pasos.length ? 'Completa.' : `Tenías ${b} de ${p.pasos.length} líneas. Te volverá a salir.`); ol.after(el('p', { html: `<b>${md(p.titulo)}.</b> ${md(p.cierre || '')}` }), el('p', { class: 'or' }, p.origen || '')); pie(boton(o.n && o.i + 1 >= o.n ? 'Terminar' : o.n ? 'Siguiente' : 'Volver', () => sigue(true), 'si')); };
+    const corre = async () => { ol.replaceChildren(); linea('Compara tu hoja línea a línea. Vale igual si has llegado por otro camino correcto.'); const b = await compara(ol, p.pasos, verLinea, pie, boton); if (H.turno() !== t) return; const q = b === p.pasos.length ? (pistas ? 0.5 : 1) : b / p.pasos.length >= 0.7 ? 0.5 : 0; E.registra(x.clave, q); salva({ hechos: [...(guardado().hechos || []), { c: x.clave, q, a: pistas ? 1 : 0, m: Math.round((Date.now() - t0) / 6e4), t: Date.now() }].slice(-400) }); linea(b === p.pasos.length ? 'Completa.' : `Tenías ${b} de ${p.pasos.length} líneas. Te volverá a salir.`); ol.after(el('p', { html: `<b>${md(p.titulo)}.</b> ${md(p.cierre || '')}` }), el('p', { class: 'or' }, p.origen || '')); pie(boton(o.n && o.i + 1 >= o.n ? 'Terminar' : o.n ? 'Siguiente' : o.unico ? 'Seguir' : 'Volver', () => sigue(true), 'si')); };
     if (globalThis.J) J.bol = { x, corre }; espera(); linea('Hazla entera en papel antes de comparar.'); return acaba;
   }
   const apunta = (x, q, c, v) => { const l = guardado().fallos || []; salva({ fallos: [...l.filter(f => !(f.c === x.clave && f.p === q.id)), { c: x.clave, p: q.id, d: q.pide, m: c.msg, v: String(v), t: Date.now() }].slice(-120) }); };
@@ -73,8 +73,14 @@ export function creaBoli(H) {
       nodos.hoja.firstChild.append(el('p', { html: '<b>Cómo reconocerlo.</b> ' + md(x.item.reconoce || '') }), el('p', { html: '<b>Orden.</b> ' + g.pasos.map(p => md(p.pide)).join(', luego ') + '.' })); await new Promise(ok => pie(boton('Siguiente', ok, 'si'), boton('Resolverlo entero', () => problema(x).then(() => H.portada())))); if (H.turno() !== t) return; }
     pie(boton('Volver', () => H.portada(), 'si')); linea(`${bien} de ${N}.`);
   }
+  /** Preguntas cortas, de ocho en ocho. */
+  async function preguntas(l) {
+    const t = entra('boli'), L = [...l].sort((a, b) => E.urgencia(b.clave) - E.urgencia(a.clave)).slice(0, 8); let bien = 0; linea(null); if (L[0]) monta(L[0]);
+    for (const [k, x] of L.entries()) { const p = x.item, ops = baraja(Math.random, p.opciones.map((texto, i) => ({ texto, ok: i === p.correcta }))); pie(); const ok = await new Promise(ok => pon('hoja', el('aside', { class: 'hoja boli' }, el('div', {}, el('div', { class: 'cab' }, el('span', {}, `${k + 1} de ${L.length}`)), el('div', { class: 'enu', html: `<p>${md(p.enunciado)}</p>` }), el('div', { class: 'ops' }, ops.map(o => el('button', { html: md(o.texto), onclick: e => { const c = e.currentTarget.parentNode; if (c.dataset.ya) return; c.dataset.ya = 1; [...c.children].forEach((b, i) => { b.className = ops[i].ok ? 'bien' : ops[i] === o ? 'mal' : ''; }); ok(o.ok); } }))))))); if (H.turno() !== t) return; bien += ok; E.registra(x.clave, ok ? 1 : 0); ok ? S.acierto() : S.fallo(); nodos.hoja.firstChild.append(el('p', { html: md(p.porque) })); await new Promise(ok => pie(boton('Siguiente', ok, 'si'))); if (H.turno() !== t) return; }
+    linea(`${bien} de ${L.length}.`); pie(boton('Volver', () => H.portada(), 'si'));
+  }
   const haz = (x, o) => x.tipo === 'problema' ? problema(x, o) : demostracion(x, o);
   const dia = nueva => { const d = guardado().dia; if (!nueva && d?.f === hoy() && d.l.every(c => X.porId.has(c))) return d; const v = { f: hoy(), l: planea(X, guardado().mano), i: 0 }; salva({ dia: v }); return v; };
   async function tanda(nueva) { let d = dia(nueva || dia().i >= dia().l.length); for (let i = d.i; i < d.l.length; i++) { const ok = await haz(X.porId.get(d.l[i]), { i, n: d.l.length }); if (!ok) return; salva({ dia: { ...d, i: i + 1 } }); d = dia(); } H.portada(); }
-  return { problema, demostracion, haz, tanda, dia, tipos };
+  return { problema, demostracion, haz, tanda, dia, tipos, preguntas };
 }

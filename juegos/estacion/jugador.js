@@ -18,6 +18,6 @@ export function creaJugador(M, mundo) {
   /** Lleva la cámara a una vista y la suelta con vuelve(). */
   const a = new THREE.Vector3(), qa = new THREE.Quaternion(), aux = new THREE.PerspectiveCamera();
   J.vista = (p, m, s = 0.8, fov = 62) => { J.ajena = true; a.copy(camara.position); qa.copy(camara.quaternion); const f0 = camara.fov; aux.position.copy(p); aux.up.set(0, 1, 0); aux.lookAt(m); const p1 = p.clone(), q1 = aux.quaternion.clone(), a0 = a.clone(), q0 = qa.clone(), n = J.nv = (J.nv || 0) + 1; return M.anima(s, x => { if (J.nv !== n) return; camara.position.lerpVectors(a0, p1, x); camara.quaternion.slerpQuaternions(q0, q1, x); camara.fov = f0 + (fov - f0) * x; camara.updateProjectionMatrix(); }); };
-  J.vuelve = async (s = 0.6) => { const c = new THREE.Vector3(pos.x, alt, pos.z); aux.rotation.set(inc, giro, 0, 'YXZ'); const m = new THREE.Vector3(0, 0, -1).applyQuaternion(aux.quaternion).add(c); await J.vista(c, m, s); J.ajena = false; };
+  J.vuelve = async (s = 0.6) => { const c = new THREE.Vector3(pos.x, alt, pos.z); aux.rotation.set(inc, giro, 0, 'YXZ'); const m = new THREE.Vector3(0, 0, -1).applyQuaternion(aux.quaternion).add(c); const n = (J.nv || 0) + 1; await J.vista(c, m, s); if (J.nv === n) J.ajena = false; };
   return J;
 }

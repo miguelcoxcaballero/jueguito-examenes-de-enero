@@ -22,7 +22,7 @@ export const VERDE = [
   { id: 'fin', meta: 'Hay otra nota en el bidón. Ajusta el serpentín, el ventilador y la resistencia.', pistas: ['Punto de rocío, litros y resistencia, en ese orden.'], fin: ['El bidón llega a la raya.'] },
 ];
 /** Sobre de Vega, al terminar el invernadero. */
-export const CARTA = ['Te dejo la llave del armario de la sala. Dentro está la prueba de habilitación, por si quieres hacerla antes de volver.', 'Lo de la turbina: el día 26 le corté el combustible y la desconecté del generador. Sigue girando a 3.000 vueltas. La toma de aire está cerrada, lo comprobé dos veces.', 'No he encontrado de dónde saca la energía. No abras sin avisar por radio.', 'Vega'];
+export const CARTA = ['En el armario de la sala tienes un examen de prueba de tres horas, por si quieres hacerlo antes de volver.', 'Lo de la turbina: el día 26 le corté el combustible y la desconecté del generador. Sigue girando a 3.000 vueltas. La toma de aire está cerrada, lo comprobé dos veces.', 'No he encontrado de dónde saca la energía. No abras sin avisar por radio.', 'Vega'];
 /** Hojas de la libreta. */
 export const HOJAS = {
   relevo: RELEVO,

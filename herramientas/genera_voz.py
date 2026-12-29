@@ -3,7 +3,7 @@
 import sys, os, json, hashlib, numpy as np, soundfile as sf
 from supertonic import TTS
 # Nombres que la voz leería mal
-SUENA = {'Joule': 'Yul', 'Brayton': 'Bréiton', 'Boyle': 'Boil', 'van der Waals': 'fan der Vals', 'Van der Waals': 'Fan der Vals', 'Kwong': 'Cuong', 'Mollier': 'Molié', 'Mach': 'Mac', 'Rankine': 'Ránkin', 'Le Chatelier': 'Le Shatelié', 'Dalton': 'Dálton', 'Kelvin': 'Kélvin'}
+SUENA = {'Joule': 'Yul', 'Brayton': 'Bréiton', 'Boyle': 'Boil', 'van der Waals': 'Vánder Vals', 'Van der Waals': 'Vánder Vals', 'Kwong': 'Cuong', 'Mollier': 'Molié', 'Mach': 'Mac', 'Rankine': 'Ránkin', 'Le Chatelier': 'Le Shatelié', 'Dalton': 'Dálton', 'Kelvin': 'Kélvin'}
 guion, carpeta, voz = sys.argv[1:4]; k, n = (int(x) for x in (sys.argv[4:6] or (0, 1)))
 t = TTS(auto_download=True, intra_op_num_threads=1); est = t.get_voice_style(voice_name=voz)
 for i, l in enumerate(x for x in open(guion, encoding='utf8').read().split('\n') if '|' in x):

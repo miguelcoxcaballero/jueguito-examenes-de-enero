@@ -1,0 +1,15 @@
+{
+  "repository": "miguelcoxcaballero/inhouse-services-updater",
+  "revision": "91e56ec768a5703715c6a2e0960f4abfbc64eb73",
+  "appId": "jueguito-examenes-de-enero",
+  "files": {
+    "vendor/inhouse-services-updater/auth/google-oauth.js": {
+      "source": "auth/google-oauth.js",
+      "sha256": "2f250daaa3437abe7a1ac907570ab929a62168cf1ed7b9f10081936bc4aff4f8"
+    },
+    "vendor/inhouse-services-updater/auth/README.md": {
+      "source": "auth/README.md",
+      "sha256": "9532b421cb1d718821418af56d3123f10f48cfc5cfb6a95c026f22cdd7eae2e2"
+    }
+  }
+}

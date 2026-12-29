@@ -1,0 +1,14 @@
+@font-face{font-family:'Fell';src:url(../arte/fuentes/im-fell-dw-pica-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Fell';font-style:italic;src:url(../arte/fuentes/im-fell-dw-pica-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:'Fell SC';src:url(../arte/fuentes/im-fell-dw-pica-sc-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Spectral';src:url(../arte/fuentes/spectral-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Spectral';font-weight:600 700;src:url(../arte/fuentes/spectral-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:'Spectral';font-style:italic;src:url(../arte/fuentes/spectral-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:'Barlow';src:url(../arte/fuentes/barlow-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Barlow';font-weight:600 700;src:url(../arte/fuentes/barlow-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:'Barlow C';font-weight:500;src:url(../arte/fuentes/barlow-condensed-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:'Barlow C';font-weight:700;src:url(../arte/fuentes/barlow-condensed-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:'Plex';src:url(../arte/fuentes/ibm-plex-mono-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Plex';font-weight:600 700;src:url(../arte/fuentes/ibm-plex-mono-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;src:url(../arte/fuentes/archivo-latin-standard-normal.woff2);font-display:swap}
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;font-style:italic;src:url(../arte/fuentes/archivo-latin-standard-italic.woff2);font-display:swap}

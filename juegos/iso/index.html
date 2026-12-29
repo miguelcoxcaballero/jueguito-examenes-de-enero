@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO</title><meta name="theme-color" content="#f7f1e3">
+<link rel="stylesheet" href="../../nucleo/interfaz.css"><link rel="stylesheet" href="../../vendor/katex/katex.min.css"><link rel="stylesheet" href="iso.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Vista del vuelo"></canvas>
+<div id="ui">
+  <header id="arriba"><button class="bt" id="bMenu">Menú</button><nav><a class="bt" href="../../index.html">Salir</a><button class="bt" id="bMapa">Libreta <kbd>L</kbd></button><button class="bt" id="bCuaderno">Teoría <kbd>T</kbd></button><button class="bt" id="bCalc">Calculadora <kbd>K</kbd></button><button class="bt" id="bAj">Ajustes</button><span id="cta"></span></nav></header>
+  <div id="marcas"></div>
+  <div id="encargo" hidden></div>
+  <div id="mandos" hidden></div>
+  <p id="voz" aria-live="polite"></p>
+  <p id="tecla"></p>
+</div>
+<div id="carga"><h1 id="cargaH">ISO</h1><p id="cargaT"></p><i><u id="cargaB"></u></i></div>
+<script type="module" src="juego.js"></script>
+</body></html>

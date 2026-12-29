@@ -1,5 +1,5 @@
 // Banco de pruebas: siete máquinas. Lees sus instrumentos, giras la rueda, pruebas y miras qué hacen.
-import { creaEscena } from './escena.js'; import { APARATOS, ABRE, INICIO, juzga } from './rondas.js'; import { CUENTA } from './solucion.js'; import { simulacro } from './examen.js';
+import '../../nucleo/version.js'; import { creaEscena } from './escena.js'; import { APARATOS, ABRE, INICIO, juzga } from './rondas.js'; import { CUENTA } from './solucion.js'; import { simulacro } from './examen.js';
 import { cargaExamen } from '../../nucleo/contenido.js'; import * as G from '../../nucleo/guardado.js'; import * as E from '../../nucleo/estudio.js'; import { documentos, hallado, abreDocumento } from '../../nucleo/manuscritos.js';
 import { el, md, tex, panel, cuaderno, calculadora, ajustes, cuenta, hayPanel } from '../../nucleo/interfaz.js'; import { FLUIDOS, info, satT, satP, vapTp, vapPs } from '../../nucleo/fluidos.js';
 import { n, lee, semilla, baraja } from '../../nucleo/util.js'; import * as S from '../../nucleo/sonido.js';

@@ -1,4 +1,5 @@
 // ISO. Vuelas por el diagrama; tu nave es el estado de la materia. Clavas marcas en el terreno y la física decide dónde llegas.
+import '../../nucleo/version.js';
 import * as THREE from 'three';
 import { creaMotor } from '../../nucleo/motor.js';
 import { el, md, panel, hayPanel, aviso, cuaderno, calculadora, ajustes, cuenta } from '../../nucleo/interfaz.js';

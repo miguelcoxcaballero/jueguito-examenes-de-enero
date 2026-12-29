@@ -136,7 +136,7 @@ const conceptos = [
     ejemplo: L`CO₂ a 300 K y 40 bar tiene $\nu\approx0{,}81$: se comporta como un gas ideal que estuviera a unos 32 bar.`,
   },
   {
-    id: 'fugacidad-z', titulo: 'Fugacidad a partir del factor de compresibilidad',
+    id: 'fugacidad-z', titulo: 'Fugacidad desde Z',
     idea: L`El desvío $Z-1$, acumulado desde presión cero, es el logaritmo de $f/p$.`,
     teoria: [
       L`Compara el gas real con el ideal a la misma $T$: $\tilde RT\,d\ln f=\tilde v\,dp$ y $\tilde RT\,d\ln p=(\tilde RT/p)\,dp$. Restando y usando $Z=p\tilde v/\tilde RT$ queda $d\ln(f/p)=\frac{Z-1}{p}dp$.`,
@@ -185,7 +185,7 @@ const conceptos = [
     trampa: L`Decir que en la mezcla ideal «todas las parciales coinciden con las molares». Fallan $s$, $g$ y $f$. La pregunta de 2019 era cuál no se conserva: la entropía.`,
   },
   {
-    id: 'entropia-mezcla', titulo: 'Entropía y Gibbs de mezcla',
+    id: 'entropia-mezcla', titulo: 'Entropía de mezcla de helio y neón',
     idea: 'Mezclar especies distintas a igual T y p sube la entropía y baja el Gibbs. Es la cuestión que más ha caído.',
     teoria: [
       L`Compara antes (cada uno puro a $T$ y $p$) con después (mezclados a la misma $T$ y $p$). El final es $\sum n_i\bar s_i$ por Euler y el inicial $\sum n_i\tilde s_i$. La resta da $\Delta S_m=-\tilde R\sum n_i\ln x_i$.`,
@@ -781,11 +781,11 @@ const problemas = [
     },
   },
   {
-    id: 'gibbs-mezcla', concepto: ['entropia-mezcla'], titulo: 'Tres compartimentos', nivel: 1, origen: 'P2 enero 2024, cuestión 3', receta: 'Entropía y Gibbs de mezcla', reconoce: 'Tabiques que se quitan con gases a la misma T y p.',
+    id: 'gibbs-mezcla', concepto: ['entropia-mezcla'], titulo: 'Mezcla de tres gases', nivel: 1, origen: 'P2 enero 2024, cuestión 3', receta: 'Entropía y Gibbs de mezcla', reconoce: 'Tabiques que se quitan con gases a la misma T y p.',
     gen(r) { return r ? tresGases(elige(r, TRIOS), [entre(r, 2, 8, 0.5), entre(r, 0.5, 3, 0.5), entre(r, 0.05, 0.6, 0.05)], entre(r, 280, 400, 5), entre(r, 1, 6, 0.5)) : tresGases(TRIOS[0], [5, 1, 0.1], 300, 1); },
   },
   {
-    id: 'tres-nobles', concepto: ['entropia-mezcla'], titulo: 'Helio, neón y argón', nivel: 1, origen: 'P2 enero 2020, test, pregunta 4', receta: 'Entropía y Gibbs de mezcla', reconoce: 'Recinto dividido en partes; se quitan los tabiques.',
+    id: 'tres-nobles', concepto: ['entropia-mezcla'], titulo: 'Mezcla de helio, neón y argón', nivel: 1, origen: 'P2 enero 2020, test, pregunta 4', receta: 'Entropía y Gibbs de mezcla', reconoce: 'Recinto dividido en partes; se quitan los tabiques.',
     gen(r) {
       const g = r ? tresGases(TRIOS[1], [entre(r, 1, 4, 0.5), entre(r, 1, 4, 0.5), entre(r, 1, 5, 0.5)], entre(r, 280, 380, 5), entre(r, 1, 5, 0.5)) : tresGases(TRIOS[1], [1, 2, 3], 300, 2);
       if (!r) g.cierre += L` En el test la opción buena decía 50,62 kJ/K y −15,186 MJ: arrastra un redondeo de las fracciones. El valor exacto es 50,45 kJ/K y −15,14 MJ, y los signos ya señalan la opción.`;
@@ -793,7 +793,7 @@ const problemas = [
     },
   },
   {
-    id: 'separar-aire', concepto: ['entropia-mezcla', 'composicion'], titulo: 'Lo que cuesta separar', nivel: 2, origen: 'Propio («Te toca» 1.8)', receta: 'Entropía y Gibbs de mezcla', reconoce: 'Trabajo mínimo de separación a T y p constantes: es el proceso inverso de mezclar.',
+    id: 'separar-aire', concepto: ['entropia-mezcla', 'composicion'], titulo: 'Trabajo mínimo de separación', nivel: 2, origen: 'Propio («Te toca» 1.8)', receta: 'Entropía y Gibbs de mezcla', reconoce: 'Trabajo mínimo de separación a T y p constantes: es el proceso inverso de mezclar.',
     gen(r) {
       const [A, Ma, B, Mb, lo, hi, que] = r ? elige(r, [['O₂', 32, 'N₂', 28, 0.15, 0.45, 'aire enriquecido o empobrecido'], ['CO₂', 44, 'N₂', 28, 0.04, 0.2, 'gases de escape secos'], ['He', 4, 'CH₄', 16, 0.02, 0.1, 'gas natural con helio']]) : ['O₂', 32, 'N₂', 28, 0.21, 0.21, 'aire'];
       const x = r ? entre(r, lo, hi, 0.01) : 0.21, T = r ? entre(r, 280, 320, 5) : 300;
@@ -895,7 +895,7 @@ const problemas = [
     },
   },
   {
-    id: 'u-parcial', concepto: ['euler', 'parcial'], titulo: 'La fórmula que solo enseña el soluto', nivel: 3, origen: 'P2 enero 2022, test, pregunta 4 (con números propios)', receta: 'Propiedades molares parciales desde una fórmula', reconoce: L`$U$ aparece solo en función de $n_2$ y hablan del total de moles.`,
+    id: 'u-parcial', concepto: ['euler', 'parcial'], titulo: 'Energías internas parciales', nivel: 3, origen: 'P2 enero 2022, test, pregunta 4 (con números propios)', receta: 'Propiedades molares parciales desde una fórmula', reconoce: L`$U$ aparece solo en función de $n_2$ y hablan del total de moles.`,
     gen(r) {
       const A = r ? entre(r, 100, 300, 10) : 120, B = r ? entre(r, 3, 12, 1) : 6, C = r ? entre(r, 0.5, 3, 0.5) : 2, Dc = r ? entre(r, 0.1, 0.8, 0.1) : 0.5, n2 = r ? elige(r, [1, 2, 3, 4, 5, 6]) : 4, n1 = r ? entre(r, 8, 20, 1) : 10, N = n1 + n2;
       const u2 = B + 1.5 * C * Math.sqrt(n2) + 2 * Dc * n2, U = A + B * n2 + C * n2 ** 1.5 + Dc * n2 * n2, u1 = (U - n2 * u2) / n1, up = A / n1;
@@ -1014,7 +1014,7 @@ const problemas = [
     },
   },
   {
-    id: 'mezcla-regular', concepto: ['excesos', 'potencial-quimico'], titulo: 'Especies que se llevan mal', nivel: 3, origen: 'P2 enero 2021, test, pregunta 4 (con números propios)', receta: 'Mezcla regular', reconoce: L`Dan $\Delta H_m=n\,\Omega\,x_ax_b$ y la entropía ideal.`,
+    id: 'mezcla-regular', concepto: ['excesos', 'potencial-quimico'], titulo: 'Mezcla regular', nivel: 3, origen: 'P2 enero 2021, test, pregunta 4 (con números propios)', receta: 'Mezcla regular', reconoce: L`Dan $\Delta H_m=n\,\Omega\,x_ax_b$ y la entropía ideal.`,
     gen(r) {
       const N = r ? entre(r, 2, 6, 1) : 2, O = r ? entre(r, 1000, 4000, 250) * (r() < 0.3 ? -1 : 1) : 3000, T = r ? entre(r, 290, 360, 5) : 300, x = r ? entre(r, 0.15, 0.85, 0.05) : 0.4;
       const H = N * O * x * (1 - x), S = -N * RU * (x * ln(x) + (1 - x) * ln(1 - x)), G = H - T * S, mu = O * (1 - x) ** 2 + RU * T * ln(x), mal2 = O * (1 - 2 * x) + RU * T * ln(x / (1 - x));

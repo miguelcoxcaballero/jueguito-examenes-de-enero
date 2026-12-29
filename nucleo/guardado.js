@@ -16,6 +16,8 @@ export function une(a, b) {
   const r = { ...vacio(), ...a, items: { ...a.items }, juegos: { ...a.juegos }, dias: { ...a.dias } };
   for (const [k, v] of Object.entries(b.items || {})) if (!r.items[k] || (v.t || 0) > (r.items[k].t || 0)) r.items[k] = v;
   for (const [k, v] of Object.entries(b.juegos || {})) if (!r.juegos[k] || (v.t || 0) > (r.juegos[k].t || 0)) r.juegos[k] = v;
+  // Las fórmulas propias se unen una a una: ninguna se pierde si editas en dos ordenadores.
+  if (a.juegos?.formulas?.l && b.juegos?.formulas?.l) { const m = new Map(); for (const x of [...a.juegos.formulas.l, ...b.juegos.formulas.l]) if (!m.has(x.id) || (x.t || 0) > (m.get(x.id).t || 0)) m.set(x.id, x); r.juegos.formulas = { l: [...m.values()], t: Math.max(a.juegos.formulas.t || 0, b.juegos.formulas.t || 0) }; }
   for (const [k, v] of Object.entries(b.dias || {})) r.dias[k] = Math.max(r.dias[k] || 0, v);
   if (a.papeles || b.papeles) { r.papeles = { ...a.papeles }; for (const [k, v] of Object.entries(b.papeles || {})) r.papeles[k] = r.papeles[k] ? { t: Math.min(v.t, r.papeles[k].t), d: [...new Set([...r.papeles[k].d, ...v.d])] } : v; }
   if ((b.ajustes?.t || 0) > (a.ajustes?.t || 0)) r.ajustes = b.ajustes; return r;

@@ -175,7 +175,7 @@ const conceptos = [
     trampa: L`Creer que la presión del aire «aplasta» el vapor y baja el tope. Es al revés, y minúsculo: comprimir el líquido lo hace evaporarse un poco más.`,
   },
   {
-    id: 'saturacion-adiabatica', titulo: 'Saturación adiabática',
+    id: 'saturacion-adiabatica', titulo: 'Corrección de Poynting',
     idea: 'Aire que recorre un túnel aislado con agua sale saturado y más frío. Con las dos temperaturas se calcula la humedad.',
     teoria: [
       L`El aire entra a $T$ con humedad $\omega$ desconocida y evapora agua hasta salir saturado a $T_{sa}$, con $\omega'=0{,}622\,\frac{p^*(T_{sa})}{p-p^*(T_{sa})}$. La evaporación se paga con energía del propio aire: se enfría.`,
@@ -794,7 +794,7 @@ const problemas = [
     },
   },
   {
-    id: 'secar-y-recalentar', concepto: ['procesos', 'balances', 'rocio', 'entalpia'], titulo: 'Clavar la consigna de una sala', nivel: 3, origen: 'Propio', receta: 'Instalación: enfriar, condensar y recalentar', reconoce: 'Dan el aire de entrada y la T y φ que se quieren al final.',
+    id: 'secar-y-recalentar', concepto: ['procesos', 'balances', 'rocio', 'entalpia'], titulo: 'Secar y recalentar el aire de una sala', nivel: 3, origen: 'Propio', receta: 'Instalación: enfriar, condensar y recalentar', reconoce: 'Dan el aire de entrada y la T y φ que se quieren al final.',
     gen(r) {
       const V = r ? entre(r, 0.5, 3, 0.1) : 1, t1 = r ? entre(r, 28, 36, 1) : 30, f1 = r ? entre(r, 0.5, 0.75, 0.05) : 0.6, t3 = r ? entre(r, 20, 24, 1) : 22, f3 = r ? entre(r, 0.4, 0.6, 0.05) : 0.5, P1 = r ? ps(t1) : 0.04246, P3 = r ? ps(t3) : 0.02645;
       const pv1 = f1 * P1, w1 = w(pv1, ATM), ma = V * (ATM - pv1) * 1e5 / (RA * (t1 + K0)), pv3 = f3 * P3, w3 = w(pv3, ATM), R = rocio(pv3), t2 = R.t, ag = ma * (w1 - w3) * 3600, hl = 4.19 * t2;
@@ -843,7 +843,7 @@ const problemas = [
     },
   },
   {
-    id: 'sala-cerrada', concepto: ['dos-gases', 'rocio'], titulo: 'La sala que se enfría cerrada', nivel: 3, origen: 'Propio («Te toca» 2.6)', receta: 'Depósito rígido con aire húmedo', reconoce: 'Volumen y cierre hermético: la presión no se mantiene.',
+    id: 'sala-cerrada', concepto: ['dos-gases', 'rocio'], titulo: 'Sala cerrada que se enfría', nivel: 3, origen: 'Propio («Te toca» 2.6)', receta: 'Depósito rígido con aire húmedo', reconoce: 'Volumen y cierre hermético: la presión no se mantiene.',
     gen(r) {
       const V = r ? entre(r, 20, 200, 10) : 50, t1 = r ? entre(r, 22, 32, 1) : 25, phi = r ? entre(r, 0.5, 0.85, 0.05) : 0.6, p = 1.013, P1 = r ? ps(t1) : 0.03169, Ra = 287, pv = phi * P1;
       let t2 = r ? entre(r, 5, 15, 1) : 15, P2 = r ? ps(t2) : 0.01705; while (r && pv * (t2 + K0) / (t1 + K0) < 1.12 * P2) { t2--; P2 = ps(t2); }
@@ -900,7 +900,7 @@ const problemas = [
     },
   },
   {
-    id: 'calefaccion', concepto: ['humedad-relativa', 'procesos'], titulo: 'La calefacción reseca', nivel: 1, origen: 'Apuntes, tema 10 (ejemplo de la calefacción), ampliado', receta: 'Calentar y humidificar', reconoce: 'Aire frío de la calle que se calienta sin añadir agua.',
+    id: 'calefaccion', concepto: ['humedad-relativa', 'procesos'], titulo: 'Humedad relativa con calefacción', nivel: 1, origen: 'Apuntes, tema 10 (ejemplo de la calefacción), ampliado', receta: 'Calentar y humidificar', reconoce: 'Aire frío de la calle que se calienta sin añadir agua.',
     gen(r) {
       const t1 = r ? entre(r, 1, 5, 1) : 0, f1 = r ? entre(r, 0.6, 0.95, 0.05) : 0.8, t2 = r ? entre(r, 19, 24, 1) : 20, fo = r ? entre(r, 0.45, 0.6, 0.05) : 0.45, md = r ? entre(r, 50, 500, 25) : 100, P1 = r ? ps(t1) : 0.00611, P2 = r ? ps(t2) : 0.02339;
       const pv = f1 * P1, f2 = 100 * pv / P2, w1 = w(pv, ATM), w3 = w(fo * P2, ATM), ag = md * (w3 - w1);
@@ -935,7 +935,7 @@ const problemas = [
     },
   },
   {
-    id: 'rocio-august', concepto: ['rocio', 'curva-saturacion'], titulo: 'Rocío con la fórmula de clase', nivel: 2, origen: 'Propio, con la ecuación de las diapositivas', receta: 'De T y φ a todo lo demás', reconoce: L`Dan $\ln p^*=A-B/T$ y piden el rocío.`,
+    id: 'rocio-august', concepto: ['rocio', 'curva-saturacion'], titulo: 'Punto de rocío con August', nivel: 2, origen: 'Propio, con la ecuación de las diapositivas', receta: 'De T y φ a todo lo demás', reconoce: L`Dan $\ln p^*=A-B/T$ y piden el rocío.`,
     gen(r) {
       const t = r ? entre(r, 10, 40, 1) : 30, phi = r ? entre(r, 0.35, 0.9, 0.05) : 0.4, T = t + K0, P = Math.exp(13.765 - 5121 / T), pv = phi * P, Td = T / (1 - T * ln(phi) / 5121), l = 5121 * 0.4615;
       return {
@@ -968,7 +968,7 @@ const problemas = [
     },
   },
   {
-    id: 'enfriador-evaporativo', concepto: ['procesos', 'entalpia', 'balances'], titulo: 'El botijo industrial', nivel: 3, origen: 'Propio', receta: 'Humidificación adiabática', reconoce: 'Se rocía agua líquida en aire cálido y seco, sin calor.',
+    id: 'enfriador-evaporativo', concepto: ['procesos', 'entalpia', 'balances'], titulo: 'Enfriador evaporativo', nivel: 3, origen: 'Propio', receta: 'Humidificación adiabática', reconoce: 'Se rocía agua líquida en aire cálido y seco, sin calor.',
     gen(r) {
       const t1 = r ? entre(r, 32, 42, 1) : 38, f1 = r ? entre(r, 0.1, 0.3, 0.05) : 0.2, ma = r ? entre(r, 0.5, 6, 0.5) : 2, P1 = ps(t1), w1 = w(f1 * P1, ATM), h1 = ent(t1, w1);
       let t2 = r ? t1 - entre(r, 7, 14, 1) : 26, w2, P2, f2; for (;;) { w2 = (h1 - 1.005 * t2) / (2501 + 1.86 * t2); P2 = ps(t2); f2 = pvDe(w2, ATM) / P2; if (f2 < 0.92) break; t2++; }

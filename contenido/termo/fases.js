@@ -722,7 +722,7 @@ B('ciclo-verano', ['leer-ph', 'maquina', 'eficiencia'], 'Aire acondicionado con 
   };
 }, { diagrama: R }),
 
-B('ciclo-condensador-caliente', ['carnot', 'leer-ph', 'eficiencia'], 'El mismo equipo con la calle ardiendo', 2, 'P2 enero 2023, problema 2 c) y d) (50 % el problema)', 'ciclo', r => {
+B('ciclo-condensador-caliente', ['carnot', 'leer-ph', 'eficiencia'], 'Ciclo frigorífico con la calle muy caliente', 2, 'P2 enero 2023, problema 2 c) y d) (50 % el problema)', 'ciclo', r => {
   const Te = r ? entre(r, 4, 14, 1) : 10, sc = r ? entre(r, 6, 12, 1) : 10, T1 = Te + (r ? entre(r, 6, 12, 1) : 10), Tc0 = r ? entre(r, 42, 52, 1) : 50, Tc = r ? Tc0 + entre(r, 12, 22, 1) : 70, T3 = Tc - sc, Q0 = r ? entre(r, 3, 12, 0.5) : 5;
   const a = ciclo(R, Te, Tc0, T1, Tc0 - sc), m = r ? redondea(Q0 / (a.h1 - a.h3), 3) : 0.04, c = ciclo(R, Te, Tc, T1, T3), qa = c.h1 - c.h3, wc = c.h2 - c.h1, e = qa / wc, e0 = (a.h1 - a.h3) / (a.h2 - a.h1), eC = (Te + K0) / (Tc - Te);
   return {
@@ -741,7 +741,7 @@ B('ciclo-condensador-caliente', ['carnot', 'leer-ph', 'eficiencia'], 'El mismo e
   };
 }, { diagrama: R }),
 
-B('bomba-calor-invierno', ['bomba-calor', 'leer-ph', 'eficiencia'], 'La misma máquina en invierno', 2, 'P2 enero 2026, problema 2 c) y d) (25 %)', 'bomba', r => {
+B('bomba-calor-invierno', ['bomba-calor', 'leer-ph', 'eficiencia'], 'Bomba de calor en invierno', 2, 'P2 enero 2026, problema 2 c) y d) (25 %)', 'bomba', r => {
   const Te = r ? entre(r, -10, 5, 1) : 0, Tc = r ? entre(r, 35, 50, 1) : 40, T1 = Te + (r ? entre(r, 5, 12, 1) : 10), T3 = Tc - (r ? entre(r, 5, 12, 1) : 10), m = r ? entre(r, 0.02, 0.12, 0.005) : 0.04;
   const c = ciclo(R, Te, Tc, T1, T3), W = m * (c.h2 - c.h1), Qc = m * (c.h2 - c.h3), Qa = m * (c.h1 - c.h3), e = Qc / W, eC = (Tc + K0) / (Tc - Te);
   return {
@@ -759,7 +759,7 @@ B('bomba-calor-invierno', ['bomba-calor', 'leer-ph', 'eficiencia'], 'La misma m�
   };
 }, { diagrama: R }),
 
-B('compresor-real-frigorifico', ['compresor-real', 'eficiencia'], 'El ciclo de verano con un compresor de verdad', 2, 'Variante de P2 enero 2026 con rendimiento isentrópico', 'ciclo', r => {
+B('compresor-real-frigorifico', ['compresor-real', 'eficiencia'], 'Ciclo frigorífico con compresor real', 2, 'Variante de P2 enero 2026 con rendimiento isentrópico', 'ciclo', r => {
   const eta = r ? entre(r, 0.65, 0.9, 0.01) : 0.8, Qa = r ? entre(r, 3, 20, 0.5) : 5; let h1 = 380, h2s = 398, h3 = 255, Te = 10, Tc = 50;
   if (r) { Te = entre(r, -5, 12, 1); Tc = entre(r, 40, 58, 1); const c = ciclo(R, Te, Tc, Te + entre(r, 5, 12, 1), Tc - entre(r, 5, 12, 1)); h1 = dec(c.h1, 1); h2s = dec(c.h2, 1); h3 = dec(c.h3, 1); }
   const ws = h2s - h1, h2 = h1 + ws / eta, qa = h1 - h3, m = Qa / qa, W = m * (h2 - h1), e = qa / (h2 - h1), Qc = m * (h2 - h3);
@@ -827,7 +827,7 @@ B('ciclo-eje-log', ['diagrama-ph', 'maquina', 'eficiencia'], 'Ciclo sobre un dia
   };
 }),
 
-B('subenfriar-flash', ['sobre-sub', 'eficiencia'], '¿Qué se gana subenfriando?', 2, 'Tema 9; ampliación de P2 enero 2026', 'ciclo', r => {
+B('subenfriar-flash', ['sobre-sub', 'eficiencia'], 'Efecto del subenfriamiento', 2, 'Tema 9; ampliación de P2 enero 2026', 'ciclo', r => {
   let Te = 10, Tc = 50, T3 = 40, h1 = 380, h2 = 398, hs = 270, h3 = 255, hL = 213, hV = 370;
   if (r) { Te = entre(r, -10, 12, 1); Tc = entre(r, 38, 58, 1); T3 = Tc - entre(r, 5, 15, 1); const c = ciclo(R, Te, Tc, Te + entre(r, 5, 12, 1), T3); h1 = dec(c.h1, 1); h2 = dec(c.h2, 1); hs = dec(c.hLc, 1); h3 = dec(c.h3, 1); hL = dec(c.hLe, 1); hV = dec(c.hVe, 1); }
   const w = h2 - h1, e0 = (h1 - hs) / w, e = (h1 - h3) / w, x0 = (hs - hL) / (hV - hL), x = (h3 - hL) / (hV - hL), g = 100 * (e / e0 - 1);
@@ -1178,7 +1178,7 @@ B('titulo-basico', ['titulo', 'mollier'], 'Vapor húmedo: todas las propiedades 
   };
 }),
 
-B('interpola-tabla', ['titulo', 'calentar-isobaro'], 'Entre dos filas de la tabla', 1, 'Ficha T07.2', 'tabla', r => {
+B('interpola-tabla', ['titulo', 'calentar-isobaro'], 'Interpolar en la tabla', 1, 'Ficha T07.2', 'tabla', r => {
   const pa = r ? entre(r, 2, 12, 0.5) : 2, pb = pa + 0.5, fr = r ? entre(r, 0.2, 0.8, 0.1) : 0.5, p = dec(pa + fr * 0.5, 3), xi = r ? entre(r, 0.1, 0.9, 0.02) : 0.5;
   let a = { t: 120.2, vl: 0.0010605, vv: 0.8857, hl: 504.7, hv: 2706.7 }, b = { t: 127.4, vl: 0.0010672, vv: 0.7187, hl: 535.37, hv: 2716.9 };
   if (r) [a, b] = [pa, pb].map(q => { const o = F.satP('Agua', q * 1e5); return { t: dec(o.T - K0, 1), vl: dec(o.vl, 7), vv: redondea(o.vv, 4), hl: dec(o.hl, 1), hv: dec(o.hv, 1) }; });
@@ -1258,7 +1258,7 @@ B('turbina-vapor', ['turbina', 'mollier', 'titulo'], 'Turbina de vapor ideal y r
   };
 }),
 
-B('acido-cianhidrico', ['ajuste-latente', 'signos'], 'Dos rectas con logaritmo decimal', 2, 'Colección, problema 21', 'triple', r => {
+B('acido-cianhidrico', ['ajuste-latente', 'signos'], 'Ácido cianhídrico: latentes y punto triple', 2, 'Colección, problema 21', 'triple', r => {
   let As = 11.464, Bs = 1864.8, Al = 9.869, Bl = 1453.06, Rg = 307.58, nom = 'ácido cianhídrico';
   if (r) { [nom, Rg] = elige(r, [['ácido cianhídrico', 307.58], ['benceno', 106.4], ['un disolvente de limpieza', 180.2], ['un monómero', 230.4]]); const T = entre(r, 220, 300, 1); Bl = entre(r, 1200, 2200, 5); Bs = dec(Bl * entre(r, 1.15, 1.32, 0.01), 1); Al = dec(Math.log10(entre(r, 4000, 45000, 500)) + Bl / T, 3); As = dec(Al + (Bs - Bl) / T, 3); }
   const q = Math.LN10, ls = Rg * Bs * q / 1000, lv = Rg * Bl * q / 1000, T3 = (Bs - Bl) / (As - Al), p3 = 10 ** (Al - Bl / T3), Tb = Bl / (Al - Math.log10(P0));
@@ -1282,7 +1282,7 @@ B('acido-cianhidrico', ['ajuste-latente', 'signos'], 'Dos rectas con logaritmo d
   };
 }),
 
-B('silla-hielo', ['clapeyron-fusion', 'signos'], 'Una silla sobre el hielo', 2, 'Anexo, problema 75', 'fusion', r => {
+B('silla-hielo', ['clapeyron-fusion', 'signos'], 'Presión sobre el hielo', 2, 'Anexo, problema 75', 'fusion', r => {
   const m = r ? entre(r, 50, 120, 5) : 80, t = r ? -entre(r, 0.5, 5, 0.5) : -2, A2 = r ? entre(r, 0.2, 2, 0.1) : 0.5, vs = 1.0911e-3, vl = 1.0002e-3, lf = 333.4, dv = vl - vs, W = m * 9.81, C = lf * 1000 / dv;
   const dp = C * Math.log((t + K0) / K0), A = W / dp * 1e4, dp2 = W / (A2 * 1e-4), T2 = K0 * Math.exp(dp2 / C) - K0;
   return {
@@ -1301,7 +1301,7 @@ B('silla-hielo', ['clapeyron-fusion', 'signos'], 'Una silla sobre el hielo', 2, 
   };
 }),
 
-B('hielo-comprimido', ['clapeyron-fusion', 'clapeyron'], 'Hielo apretado: despacio y de golpe', 3, 'Colección, problema 20', 'fusion', r => {
+B('hielo-comprimido', ['clapeyron-fusion', 'clapeyron'], 'Hielo comprimido: isotermo y adiabático', 3, 'Colección, problema 20', 'fusion', r => {
   const d = r ? entre(r, 1, 8, 0.4) : 3, T0 = 273, T1 = T0 - d, lF = 334.4, dv = 1 / 1000 - 1 / 910, al = 1.52e-4, chi = 1.195e-10, cp = 2090, N = lF * 1000 / dv, M = cp * 910 / al;
   const piso = P0 + N * Math.log(T1 / T0), T = Math.exp((M * Math.log(T1) - N * Math.log(T0)) / (M - N)), pad = P0 + M * Math.log(T / T1);
   return {
@@ -1338,7 +1338,7 @@ B('polimero-vacio', ['signos', 'clapeyron-fusion'], 'Un polímero que solidifica
   };
 }),
 
-B('silicio-latente', ['ajuste-latente'], 'Silicio fundido: latente a partir del ajuste', 1, 'Test P2 enero 2021, pregunta 3', 'ajuste', r => {
+B('silicio-latente', ['ajuste-latente'], 'Calor latente del silicio', 1, 'Test P2 enero 2021, pregunta 3', 'ajuste', r => {
   const B0 = r ? entre(r, 30000, 60000, 1) : 48123, c = r ? entre(r, 0.5, 2.5, 0.1) : 1.3, Rg = r ? elige(r, [296, 148.7, 361.9, 308.2]) : 296, T = r ? entre(r, 1700, 2600, 50) : 2000, l = Rg * (B0 - c * T) / 1000;
   return {
     enunciado: L`La presión de vapor de un metal líquido (Pa, $T$ en K) se ajusta con $\ln p=19{,}93-\dfrac{${nt(B0, 5)}}{T}-${nt(c)}\ln T$, con $R=${nt(Rg)}$ J/(kg K). ¿Cuánto vale su calor latente de vaporización a ${n(T)} K? ¿Y la variación de entropía? ¿Cuánto baja el latente por cada 100 K?`,
@@ -1354,7 +1354,7 @@ B('silicio-latente', ['ajuste-latente'], 'Silicio fundido: latente a partir del 
   };
 }),
 
-B('august-extendida', ['critico', 'ajuste-latente'], '¿Vale esta ecuación para el agua?', 3, 'P2 enero 2018, cuestión 3 (Te toca 3.4)', 'ajuste', r => {
+B('august-extendida', ['critico', 'ajuste-latente'], 'Calor latente del agua con una ecuación extendida', 3, 'P2 enero 2018, cuestión 3 (Te toca 3.4)', 'ajuste', r => {
   const t = r ? entre(r, 20, 300, 5) : 100, A = 9.4858, B1 = -11.2544, c = -7.38, D1 = 1.7624, Tc = 374.14 + K0, T = t + K0, Rg = 461.5, tr = T / Tc, l = Rg * (c * T + 2 * D1 * T ** 3 / Tc ** 2 - B1 * Tc) / 1000, lr = F.satT('Agua', T).l, lc = Rg * Tc * (c + 2 * D1 - B1) / 1000;
   return {
     enunciado: L`Para el agua se propone $\ln p_r=A+\dfrac B{T_r}+C\ln T_r+D\,T_r^2$, con $p_r=p/p_c$, $T_r=T/T_c$, $A=9{,}4858$, $B=-11{,}2544$, $C=-7{,}38$, $D=1{,}7624$, $T_c=374{,}14$ °C y $R=461{,}5$ J/(kg K). ¿Es válida en el punto crítico? ¿Qué calor latente lleva implícito a ${n(t)} °C? ¿Y en el propio punto crítico?`,
@@ -1372,7 +1372,7 @@ B('august-extendida', ['critico', 'ajuste-latente'], '¿Vale esta ecuación para
   };
 }),
 
-B('latente-dos-medidas', ['clapeyron-lv', 'ajuste-latente'], 'Un calor latente sin medir calor', 1, 'PL5, medidas de 2020-21 (Te toca 1.14)', 'ajuste', r => {
+B('latente-dos-medidas', ['clapeyron-lv', 'ajuste-latente'], 'Calor latente con dos medidas', 1, 'PL5, medidas de 2020-21 (Te toca 1.14)', 'ajuste', r => {
   let t1 = 75.5, t2 = 110.5, p1 = 0.42, p2 = 1.53; if (r) { t1 = entre(r, 60, 85, 0.5); t2 = entre(r, 98, 118, 0.5); p1 = dec(F.satT('Agua', t1 + K0).p / 1e5 * entre(r, 0.98, 1.03, 0.01), 2); p2 = dec(F.satT('Agua', t2 + K0).p / 1e5 * entre(r, 0.98, 1.02, 0.01), 2); }
   const Rg = 0.4615, a = 1 / (t1 + K0) - 1 / (t2 + K0), b = Math.log(p2 / p1), l = Rg * b / a, t3 = Math.round((t1 + t2) / 2), p3 = p1 * Math.exp(l / Rg * (1 / (t1 + K0) - 1 / (t3 + K0)));
   return {

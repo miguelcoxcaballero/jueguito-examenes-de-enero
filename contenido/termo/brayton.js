@@ -828,7 +828,7 @@ const pT4 = (T3, y, et) => P('T4', 'Temperatura real a la salida de la turbina',
 const problemas = [
   {
     id: 'brayton-ideal', concepto: ['construccion', 'rend-ideal'], titulo: 'Brayton ideal punto a punto', nivel: 1, origen: 'Cuaderno T05, problema 1',
-    receta: 'Receta 7A: ciclo Brayton ideal', reconoce: 'Turbina de gas sin rendimientos isentrópicos: compresor y turbina ideales.',
+    receta: 'Ciclo Brayton ideal', reconoce: 'Turbina de gas sin rendimientos isentrópicos: compresor y turbina ideales.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1200, 1700, 50) : 1400, pi = r ? entre(r, 5, 14, 1) : 8, cp = CP / 1000;
       const y = pi ** K, T2 = T1 * y, T4 = T3 / y, wc = cp * (T2 - T1), wt = cp * (T3 - T4), w = wt - wc, qa = cp * (T3 - T2);
@@ -849,7 +849,7 @@ const problemas = [
   },
   {
     id: 'brayton-real', concepto: ['ciclo-real', 'construccion'], titulo: 'Ciclo Brayton real', nivel: 2, origen: 'Práctica 4 (ciclo Brayton)',
-    receta: 'Receta 7A: Brayton con rendimientos isentrópicos', reconoce: 'Turbina de gas con rendimiento de compresor y de turbina, sin regenerador.',
+    receta: 'Brayton con rendimientos isentrópicos', reconoce: 'Turbina de gas con rendimiento de compresor y de turbina, sin regenerador.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1350, 1800, 50) : 1800, pi = r ? entre(r, 7, 18, 1) : 17, ec = r ? entre(r, 0.82, 0.9, 0.01) : 0.9, et = r ? entre(r, 0.85, 0.93, 0.01) : 0.92, cp = 1.004;
       const c = ciclo(T1, T3, pi, ec, et, cp), { y } = c;
@@ -872,7 +872,7 @@ const problemas = [
   },
   {
     id: 'brayton-regenerado', concepto: ['regeneracion', 'ciclo-real'], titulo: 'Brayton real con regenerador', nivel: 2, origen: 'Práctica 4 (ciclo Brayton con regeneración)',
-    receta: 'Receta 7B: Brayton con regenerador', reconoce: 'Aparece una eficacia de regenerador o «se aprovecha el calor de los gases de escape».',
+    receta: 'Brayton con regenerador', reconoce: 'Aparece una eficacia de regenerador o «se aprovecha el calor de los gases de escape».',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1300, 1800, 50) : 1800, ec = r ? entre(r, 0.82, 0.9, 0.01) : 0.9, et = r ? entre(r, 0.85, 0.93, 0.01) : 0.92, er = r ? entre(r, 0.65, 0.9, 0.05) : 0.85, cp = 1.004;
       const pi = r ? entre(r, 4, Math.floor(0.55 * (T3 / T1) ** 1.75), 1) : 17;
@@ -891,8 +891,8 @@ const problemas = [
     },
   },
   {
-    id: 'brayton-fraccion', concepto: ['ciclo-real', 'regeneracion'], titulo: 'Cuánto se come el compresor y qué ahorra el regenerador', nivel: 2, origen: 'Te toca 2.5',
-    receta: 'Receta 7A + 7B', reconoce: 'Piden la fracción de trabajo que consume el compresor y comparar con y sin regenerador.',
+    id: 'brayton-fraccion', concepto: ['ciclo-real', 'regeneracion'], titulo: 'Trabajo del compresor y ahorro del regenerador', nivel: 2, origen: 'Te toca 2.5',
+    receta: 'Brayton: trabajo del compresor y regenerador', reconoce: 'Piden la fracción de trabajo que consume el compresor y comparar con y sin regenerador.',
     gen(r) {
       const T1 = r ? entre(r, 280, 305, 5) : 290, T3 = r ? entre(r, 1250, 1500, 25) : 1300, ec = r ? entre(r, 0.82, 0.89, 0.01) : 0.85, et = r ? entre(r, 0.86, 0.92, 0.01) : 0.89, er = r ? entre(r, 0.65, 0.85, 0.05) : 0.75, cp = CP / 1000, pi = r ? entre(r, 5, 8, 0.5) : 10;
       const c = ciclo(T1, T3, pi, ec, et, cp), T2r = c.T2 + er * (c.T4 - c.T2), qr = cp * (T3 - T2r);
@@ -911,8 +911,8 @@ const problemas = [
     },
   },
   {
-    id: 'eficacia-necesaria', concepto: 'regeneracion', titulo: '¿Cabe ese precalentamiento?', nivel: 2, origen: 'Cuaderno T05, problema 2',
-    receta: 'Receta 7B al revés: eficacia que haría falta', reconoce: 'Dan la temperatura con la que se quiere entrar en la cámara y piden la eficacia o si es posible.',
+    id: 'eficacia-necesaria', concepto: 'regeneracion', titulo: 'Eficacia necesaria del regenerador', nivel: 2, origen: 'Cuaderno T05, problema 2',
+    receta: 'Regenerador: eficacia que haría falta', reconoce: 'Dan la temperatura con la que se quiere entrar en la cámara y piden la eficacia o si es posible.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1300, 1600, 50) : 1400, pi = r ? entre(r, 5, 8, 0.5) : 8, ec = r ? entre(r, 0.8, 0.88, 0.01) : 0.82, et = r ? entre(r, 0.84, 0.9, 0.01) : 0.87, cp = CP / 1000;
       const c = ciclo(T1, T3, pi, ec, et, cp), Tq = r ? 5 * Math.round((c.T2 + entre(r, 0.45, 0.88, 0.01) * (c.T4 - c.T2)) / 5) : 750, eps = (Tq - c.T2) / (c.T4 - c.T2), qa = cp * (T3 - Tq);
@@ -931,7 +931,7 @@ const problemas = [
   },
   {
     id: 'brayton-max-trabajo', concepto: ['porque-maximo', 'max-ideal'], titulo: 'La compresión que más trabajo da', nivel: 2, origen: 'Práctica 4 (optimización)',
-    receta: 'Receta 7C: máximo de trabajo específico', reconoce: t`Piden la $\pi_c$ óptima en trabajo con $T_1$ y $T_3$ fijas.`,
+    receta: 'Máximo de trabajo específico', reconoce: t`Piden la $\pi_c$ óptima en trabajo con $T_1$ y $T_3$ fijas.`,
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1200, 1800, 50) : 1800, ec = r ? entre(r, 0.82, 0.9, 0.01) : 0.9, et = r ? entre(r, 0.85, 0.93, 0.01) : 0.92, cp = 1.004;
       const y = Math.sqrt(ec * et * T3 / T1), pi = y ** 3.5, c = ciclo(T1, T3, pi, ec, et, cp), yi = Math.sqrt(T3 / T1);
@@ -952,7 +952,7 @@ const problemas = [
   },
   {
     id: 'limite-regeneracion', concepto: ['limite-regen', 'max-ideal'], titulo: 'Hasta dónde se puede regenerar', nivel: 2, origen: 'P2 enero 2024, cuestión 1',
-    receta: 'Receta 7D: límite de regeneración', reconoce: t`«¿Para qué relaciones de compresión es posible regenerar?», con $T_1$ y $T_3$ dadas.`,
+    receta: 'Límite de regeneración', reconoce: t`«¿Para qué relaciones de compresión es posible regenerar?», con $T_1$ y $T_3$ dadas.`,
     gen(r) {
       const T1 = r ? entre(r, 280, 320, 5) : 300, T3 = r ? entre(r, 1000, 1800, 50) : 1200, q = T3 / T1, y = Math.sqrt(q), pi = q ** 1.75, cp = CP / 1000;
       return {
@@ -970,7 +970,7 @@ const problemas = [
   },
   {
     id: 'limite-regeneracion-real', concepto: ['limite-regen', 'porque-maximo'], titulo: 'Límite de regeneración con máquinas reales', nivel: 3, origen: 'Teoría 2.9 con los datos de la práctica 4',
-    receta: 'Receta 7D con rendimientos: ecuación de segundo grado', reconoce: 'Piden el límite de regeneración y dan rendimientos isentrópicos.',
+    receta: 'Límite de regeneración real: ecuación de segundo grado', reconoce: 'Piden el límite de regeneración y dan rendimientos isentrópicos.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1200, 1800, 50) : 1800, ec = r ? entre(r, 0.82, 0.9, 0.01) : 0.9, et = r ? entre(r, 0.85, 0.93, 0.01) : 0.92;
       const a = T1 / ec, b = T1 * (1 - 1 / ec) - T3 * (1 - et), c0 = -et * T3, y = (-b + Math.sqrt(b * b - 4 * a * c0)) / (2 * a), pi = y ** 3.5, T2 = T1 * (1 + (y - 1) / ec);
@@ -990,7 +990,7 @@ const problemas = [
   },
   {
     id: 'brayton-etapas', concepto: ['etapas', 'presion-intermedia', 'regeneracion'], titulo: 'Dos etapas, recalentamiento y regenerador', nivel: 3, origen: 'Teoría 2.12 y 2.13',
-    receta: 'Receta 7E: ciclo compuesto', reconoce: 'Aparecen enfriador intermedio, segunda cámara o presión intermedia por determinar.',
+    receta: 'Ciclo compuesto', reconoce: 'Aparecen enfriador intermedio, segunda cámara o presión intermedia por determinar.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1200, 1500, 50) : 1300, p1 = 1, p2 = r ? entre(r, 6, 16, 1) : 9, ec = r ? entre(r, 0.8, 0.88, 0.01) : 0.84, et = r ? entre(r, 0.85, 0.91, 0.01) : 0.88, er = r ? entre(r, 0.7, 0.85, 0.05) : 0.8, cp = CP / 1000;
       const pm = Math.sqrt(p1 * p2), y = (p2 / p1) ** (K / 2), T2 = T1 * (1 + (y - 1) / ec), T4 = T3 * (1 - et * (1 - 1 / y)), w = 2 * cp * (T3 - T4 - T2 + T1), T2r = T2 + er * (T4 - T2), q1 = cp * (T3 - T2r), q2 = cp * (T3 - T4), qa = q1 + q2, s = ciclo(T1, T3, p2 / p1, ec, et, cp);
@@ -1012,7 +1012,7 @@ const problemas = [
     },
   },
   {
-    id: 'presion-intermedia-dos', concepto: ['presion-intermedia', 'etapas'], titulo: 'Comprimir de un tirón o con descanso', nivel: 2, origen: 'Teoría 2.13 y Te toca 2.7',
+    id: 'presion-intermedia-dos', concepto: ['presion-intermedia', 'etapas'], titulo: 'Comprimir en dos etapas', nivel: 2, origen: 'Teoría 2.13 y Te toca 2.7',
     receta: 'Compresión en etapas con enfriamiento', reconoce: 'Dos presiones, un enfriador intermedio y la pregunta de cuánto se ahorra.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, p1 = r ? entre(r, 0.9, 1.1, 0.05) : 1, p2 = r ? entre(r, 8, 30, 1) : 16, ec = r ? entre(r, 0.78, 0.88, 0.01) : 0.85, cp = CP / 1000, pi = p2 / p1;
@@ -1032,7 +1032,7 @@ const problemas = [
     },
   },
   {
-    id: 'isoterma-adiabatica', concepto: 'vdp', titulo: 'Comprimir frío o comprimir forrado', nivel: 1, origen: 'Te toca 2.6',
+    id: 'isoterma-adiabatica', concepto: 'vdp', titulo: 'Compresión isoterma frente a adiabática', nivel: 1, origen: 'Te toca 2.6',
     receta: t`Trabajo de eje con $-\int v\,dp$`, reconoce: 'Comparan una compresión isoterma con otra adiabática, las dos reversibles.',
     gen(r) {
       const T1 = r ? entre(r, 280, 320, 5) : 300, p1 = 1, p2 = r ? entre(r, 4, 15, 0.5) : 8, Rk = R / 1000, cp = CP / 1000, wi = Rk * T1 * Math.log(p2), T2 = T1 * p2 ** K, wa = cp * (T2 - T1), vw = 0.001 * (p2 - p1) * 100;
@@ -1071,8 +1071,8 @@ const problemas = [
     },
   },
   {
-    id: 'dos-ejes', concepto: ['ejes', 'etapas'], titulo: 'El eje de alta decide la presión', nivel: 3, origen: 'Propio (teoría 2.14)',
-    receta: 'Receta 7E con equilibrio de eje', reconoce: 'La turbina de alta solo mueve el compresor de alta; la potencia útil sale de la otra.',
+    id: 'dos-ejes', concepto: ['ejes', 'etapas'], titulo: 'Turbina de dos ejes', nivel: 3, origen: 'Propio (teoría 2.14)',
+    receta: 'Turbina de dos ejes', reconoce: 'La turbina de alta solo mueve el compresor de alta; la potencia útil sale de la otra.',
     gen(r) {
       const T1 = r ? entre(r, 285, 310, 5) : 300, T3 = r ? entre(r, 1250, 1600, 50) : 1300, p1 = 1, pm = r ? entre(r, 2.5, 4, 0.5) : 3, p2 = r ? pm * entre(r, 2.5, 4, 0.5) : 9, ec = r ? entre(r, 0.82, 0.88, 0.01) : 0.84, et = r ? entre(r, 0.86, 0.91, 0.01) : 0.88, cp = CP / 1000;
       const T2m = T1 * (1 + ((pm / p1) ** K - 1) / ec), T2 = T1 * (1 + ((p2 / pm) ** K - 1) / ec), T4m = T3 - (T2 - T1), T4ms = T3 - (T3 - T4m) / et, p4m = p2 * (T4ms / T3) ** 3.5, T4 = T4m * (1 - et * (1 - (p1 / p4m) ** K)), w = cp * (T4m - T4 - (T2m - T1));
@@ -1093,7 +1093,7 @@ const problemas = [
   },
   {
     id: 'brayton-inverso', concepto: 'inverso', titulo: 'Frigorífico de aire', nivel: 2, origen: 'Teoría 2.15 y Te toca 2.9',
-    receta: 'Receta 7F: Brayton inverso', reconoce: 'Aire como refrigerante, compresor y turbina, y piden frío y eficiencia.',
+    receta: 'Brayton inverso', reconoce: 'Aire como refrigerante, compresor y turbina, y piden frío y eficiencia.',
     gen(r) {
       const T1 = r ? entre(r, 253, 288, 5) : 263, T3 = r ? entre(r, 298, 318, 5) : 303, pi = r ? entre(r, 2.8, 5, 0.2) : 3, ec = r ? entre(r, 0.78, 0.88, 0.01) : 0.8, et = r ? entre(r, 0.83, 0.9, 0.01) : 0.85, cp = CP / 1000;
       const y = pi ** K, T2 = T1 * (1 + (y - 1) / ec), T4 = T3 * (1 - et * (1 - 1 / y)), q = cp * (T1 - T4), wc = cp * (T2 - T1), wt = cp * (T3 - T4), w = wc - wt;
@@ -1113,7 +1113,7 @@ const problemas = [
   },
   {
     id: 'brayton-inverso-cabina', concepto: ['cabina', 'inverso'], titulo: 'Aire acondicionado de un avión en tierra', nivel: 3, origen: 'Teoría 2.17 (propio con esquema de la teoría)',
-    receta: 'Receta 7F: máquina de ciclo de aire', reconoce: 'Sangrado del motor, intercambiador primario y secundario, compresor y turbina en el mismo eje.',
+    receta: 'Máquina de ciclo de aire', reconoce: 'Sangrado del motor, intercambiador primario y secundario, compresor y turbina en el mismo eje.',
     gen(r) {
       const m = r ? entre(r, 0.4, 1, 0.1) : 0.5, Tb = r ? entre(r, 460, 500, 5) : 480, pb = r ? entre(r, 230, 280, 10) : 250, Ta = r ? entre(r, 298, 310, 1) : 303, p5 = 100, e1 = r ? entre(r, 0.75, 0.85, 0.01) : 0.8, p3 = r ? pb + entre(r, 120, 180, 10) : 400, ec = r ? entre(r, 0.75, 0.82, 0.01) : 0.78, e2 = r ? entre(r, 0.82, 0.9, 0.01) : 0.85, et = r ? entre(r, 0.78, 0.85, 0.01) : 0.82, Tc = r ? entre(r, 294, 298, 1) : 297, cp = CP / 1000;
       const T2 = Tb - e1 * (Tb - Ta), T3 = T2 * (1 + ((p3 / pb) ** K - 1) / ec), T4 = T3 - e2 * (T3 - Ta), T5 = T4 * (1 - et * (1 - (p5 / p3) ** K)), Q = m * cp * (Tc - T5), W = m * cp * ((T4 - T5) - (T3 - T2));
@@ -1133,8 +1133,8 @@ const problemas = [
     },
   },
   {
-    id: 'gas-regenerativa-frio', concepto: ['gas-regenerativa', 'inverso'], titulo: 'Frío de laboratorio hecho con aire', nivel: 3, origen: 'Propio (teoría 2.16)',
-    receta: 'Receta 7F con regenerador', reconoce: 'Ciclo frigorífico de gas en el que el gas frío que vuelve preenfría al comprimido.',
+    id: 'gas-regenerativa-frio', concepto: ['gas-regenerativa', 'inverso'], titulo: 'Máquina de gas regenerativa', nivel: 3, origen: 'Propio (teoría 2.16)',
+    receta: 'Brayton inverso con regenerador', reconoce: 'Ciclo frigorífico de gas en el que el gas frío que vuelve preenfría al comprimido.',
     gen(r) {
       const T3 = r ? entre(r, 290, 310, 5) : 300, T6 = r ? entre(r, 150, 185, 5) : 160, er = r ? entre(r, 0.86, 0.94, 0.01) : 0.9, pi = r ? entre(r, 4, 5.5, 0.5) : 4, ec = r ? entre(r, 0.78, 0.86, 0.01) : 0.8, et = r ? entre(r, 0.83, 0.89, 0.01) : 0.85, cp = CP / 1000, y = pi ** K;
       const T4 = T3 - er * (T3 - T6), T5 = T4 * (1 - et * (1 - 1 / y)), q = cp * (T6 - T5), T1 = T6 + T3 - T4, T2 = T1 * (1 + (y - 1) / ec), w = cp * (T2 - T1 - (T4 - T5));
@@ -1177,7 +1177,7 @@ const problemas = [
     },
   },
   {
-    id: 'turborreactor-empuje', concepto: ['empuje', 'turborreactor'], titulo: 'Del chorro al empuje', nivel: 3, origen: 'Práctica 4, apartado de empuje',
+    id: 'turborreactor-empuje', concepto: ['empuje', 'turborreactor'], titulo: 'Empuje de un turborreactor', nivel: 3, origen: 'Práctica 4, apartado de empuje',
     receta: 'Turborreactor + cantidad de movimiento', reconoce: 'Dan gasto y velocidad de vuelo, y piden empuje o potencia propulsiva.',
     gen(r) {
       const T1 = 300, m = r ? entre(r, 15, 80, 5) : 20, v = r ? entre(r, 700, 950, 25) : 1000, ec = r ? entre(r, 0.84, 0.9, 0.01) : 0.9, et = r ? entre(r, 0.88, 0.93, 0.01) : 0.92, T3 = r ? entre(r, 1500, 1800, 50) : 1800, pi = r ? entre(r, 10, 18, 1) : 16.53, cp = 1004;
